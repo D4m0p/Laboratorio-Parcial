@@ -37,13 +37,21 @@ final class Csrf
             && hash_equals($tokenSesion, $tokenRecibido); // comparación en tiempo constante
     }
 
-    /** Detiene la petición si el token no es válido. */
-    public static function exigir(): void
+    /**
+     * Detiene la petición si el token no es válido.
+     * El caso más común es que la página estuvo abierta mucho tiempo y la
+     * sesión expiró: se regresa al formulario con un aviso y un token nuevo.
+     */
+    public static function exigir(string $volverA = ''): void
     {
-        if (!self::esValido($_POST['csrf_token'] ?? null)) {
-            http_response_code(403);
-            exit('Solicitud rechazada: token CSRF inválido o ausente.');
+        if (self::esValido($_POST['csrf_token'] ?? null)) {
+            return;
         }
+        $destino = $volverA !== '' ? $volverA : basename($_SERVER['SCRIPT_NAME'] ?? 'index.php');
+        Sesion::flash('aviso_error', 'La página estuvo abierta demasiado tiempo y su sesión expiró. Por seguridad, envíe el formulario de nuevo.');
+        http_response_code(303);
+        header('Location: ' . $destino);
+        exit;
     }
 
     /** Cambia el token (después de iniciar sesión o de registrarse). */

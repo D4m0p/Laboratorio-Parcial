@@ -47,6 +47,9 @@ panelMarca('Cree su cuenta', 'Al terminar el registro le mostraremos un código 
     <h2>Registro de datos</h2>
     <p class="sub">Todos los campos son obligatorios.</p>
 
+    <?php if ($expirada = Sesion::flash('aviso_error')): ?>
+      <div class="alerta alerta--error" role="alert"><?= Sanitizador::html($expirada) ?></div>
+    <?php endif; ?>
     <?php if ($errores): ?>
       <div class="alerta alerta--error" role="alert">Revise los campos marcados en rojo.</div>
     <?php endif; ?>

@@ -26,6 +26,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $error = 'El código no coincide. Revise que escaneó el QR de esta página y que la hora del teléfono es correcta.';
 }
 
+$error ??= Sesion::flash('aviso_error');
 $qr      = $aut->generarQr($pendiente['correo'], $pendiente['secreto']);
 $secreto = trim(chunk_split($pendiente['secreto'], 4, ' ')); // más fácil de copiar a mano
 

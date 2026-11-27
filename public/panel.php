@@ -13,6 +13,8 @@ if (!$usuario) {
 }
 
 $privilegios = Usuarios::privilegiosConexion();
+$usuarioBd   = Usuarios::usuarioConexion();
+$registrados = Usuarios::listarRegistrados();
 $eventos     = Bitacora::ultimos($sesion['id'], 8);
 $h = fn($x) => Sanitizador::html((string) $x);
 
@@ -55,6 +57,32 @@ cabecera('Panel', 'pantalla-panel');
       <p class="nota">La contraseña se guarda solo como hash Argon2id; nunca en texto plano.</p>
     </section>
   </div>
+
+  <section class="tarjeta">
+    <h2>Usuarios creados</h2>
+    <p class="sub">Usuario de MySQL que usa la aplicación (<code>SELECT CURRENT_USER();</code>) y el comando con que se creó.</p>
+    <pre class="consola"><?= $h($usuarioBd) ?>
+
+CREATE USER 'app_2fa'@'localhost' IDENTIFIED BY '********';
+GRANT SELECT, INSERT ON parcial_2fa.usuarios TO 'app_2fa'@'localhost';
+GRANT SELECT, INSERT ON parcial_2fa.accesos  TO 'app_2fa'@'localhost';</pre>
+
+    <h3>Usuarios registrados en la aplicación (<?= count($registrados) ?>)</h3>
+    <div class="tabla-envoltura">
+      <table class="tabla">
+        <thead><tr><th>Usuario</th><th>Correo</th><th>Registrado</th></tr></thead>
+        <tbody>
+        <?php foreach ($registrados as $r): ?>
+          <tr>
+            <td><?= $h($r['usuario']) ?></td>
+            <td><?= $h($r['correo']) ?></td>
+            <td><?= $h($r['creado_en']) ?></td>
+          </tr>
+        <?php endforeach; ?>
+        </tbody>
+      </table>
+    </div>
+  </section>
 
   <section class="tarjeta">
     <h2>Privilegios del usuario de la base de datos</h2>

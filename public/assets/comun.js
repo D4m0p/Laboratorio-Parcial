@@ -1,4 +1,46 @@
 // Comportamiento compartido por todas las páginas.
+
+// ---------- Mantener la sesión activa mientras la página esté abierta ----------
+const CADA_4_MINUTOS = 4 * 60 * 1000;
+
+async function renovarToken() {
+  const r = await fetch('mantener_sesion.php', {
+    credentials: 'same-origin',
+    headers: { Accept: 'application/json' },
+    cache: 'no-store',
+  });
+  const { token } = await r.json();
+  document.querySelectorAll('input[name="csrf_token"]').forEach((i) => { i.value = token; });
+}
+
+if (document.querySelector('input[name="csrf_token"]')) {
+  setInterval(() => renovarToken().catch(() => {}), CADA_4_MINUTOS);
+  // Al volver a la pestaña o despertar la computadora
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') renovarToken().catch(() => {});
+  });
+}
+
+// Antes de enviar, se pide un token fresco. Se escucha en `document` para que
+// corran primero las validaciones del formulario: si alguna lo canceló, no se envía.
+document.addEventListener('submit', async (e) => {
+  const form = e.target;
+  if (e.defaultPrevented || !form.querySelector('input[name="csrf_token"]') || form.dataset.enviando) return;
+  e.preventDefault();
+  form.dataset.enviando = '1';
+  try {
+    await renovarToken();
+  } catch {
+    // Sin conexión: se envía igual y el servidor decide.
+  }
+  form.submit();
+});
+
+// Si se regresa con el botón "Atrás", el formulario vuelve a quedar listo.
+window.addEventListener('pageshow', () => {
+  document.querySelectorAll('form[data-enviando]').forEach((f) => delete f.dataset.enviando);
+});
+
 document.addEventListener('DOMContentLoaded', () => {
   // Mostrar / ocultar contraseña
   document.querySelectorAll('.ver-clave').forEach((boton) => {

@@ -45,6 +45,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 $aviso = Sesion::flash('aviso');
+$error ??= Sesion::flash('aviso_error');
 
 cabecera('Iniciar sesión', 'pantalla-dividida');
 panelMarca('Acceso seguro con doble factor', 'Su contraseña sola no basta: después le pediremos el código de 6 dígitos de Google Authenticator.');

@@ -39,6 +39,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $error = "Código incorrecto. Le quedan {$restantes} intento(s).";
 }
 
+$error ??= Sesion::flash('aviso_error');
 cabecera('Verificación en dos pasos', 'pantalla-dividida');
 panelMarca('Verificación en dos pasos', 'Abra Google Authenticator y escriba el código que aparece para esta cuenta. Cambia cada 30 segundos.');
 ?>

@@ -27,6 +27,20 @@ final class Usuarios
         return $st->fetch() ?: null;
     }
 
+    /** Usuarios registrados en la aplicación (sin hash ni secreto 2FA). */
+    public static function listarRegistrados(): array
+    {
+        return Conexion::obtener()->query(
+            'SELECT usuario, correo, creado_en FROM usuarios ORDER BY creado_en DESC'
+        )->fetchAll();
+    }
+
+    /** Usuario de MySQL con el que se conecta la aplicación, p. ej. app_2fa@localhost. */
+    public static function usuarioConexion(): string
+    {
+        return (string) Conexion::obtener()->query('SELECT CURRENT_USER()')->fetchColumn();
+    }
+
     /** Privilegios del usuario de MySQL con el que se conecta la aplicación. */
     public static function privilegiosConexion(): array
     {

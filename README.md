@@ -73,7 +73,7 @@ parcial-2fa/
 
 | Criterio | Pts | Dónde |
 |---|---|---|
-| Usuario con privilegios mínimos, sin superusuario, mostrar privilegios y comando | 15 | `sql/02_usuario_privilegios_minimos.sql` (`GRANT SELECT, INSERT` solo en las 2 tablas; `SHOW GRANTS FOR 'app_2fa'@'localhost'`). En pantalla: `panel.php` ejecuta `SHOW GRANTS FOR CURRENT_USER()` |
+| Usuario con privilegios mínimos, sin superusuario, mostrar privilegios y comando | 15 | `sql/02_usuario_privilegios_minimos.sql` (`GRANT SELECT, INSERT` solo en las 2 tablas; `SHOW GRANTS FOR 'app_2fa'@'localhost'`). En pantalla: `panel.php` muestra los usuarios creados (`SELECT CURRENT_USER()`, el `CREATE USER` y la lista de usuarios registrados) y ejecuta `SHOW GRANTS FOR CURRENT_USER()` |
 | Formulario de registro con validaciones básicas | 5 | `registro.php` + `assets/registro.js` (requeridos, correo válido, contraseñas que coinciden, fuerza de la contraseña) |
 | Validar correo y usuario no duplicados (frontend) | 5 | `assets/registro.js` consulta `disponibilidad.php` mientras se escribe; el servidor lo vuelve a validar |
 | Clase para el formulario de registro | 10 | `src/FormularioRegistro.php` (`cargar`, `validar`, `existeUsuario`, `existeCorreo`, `registrar`) |
